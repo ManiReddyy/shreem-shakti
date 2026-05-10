@@ -2,13 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeading } from './ui/SectionHeading';
 
-// Using placeholders with colors since we don't have images
 const galleryItems = [
-  { color: "bg-primary-pink", title: "Classroom learning", span: "col-span-1 row-span-1" },
-  { color: "bg-primary-yellow", title: "Fun activities", span: "col-span-2 row-span-2 md:col-span-2 md:row-span-2" },
-  { color: "bg-primary-blue", title: "Creative sessions", span: "col-span-1 row-span-2" },
-  { color: "bg-teal-400", title: "Celebrations", span: "col-span-1 row-span-1" },
-  { color: "bg-orange-400", title: "Happy moments", span: "col-span-2 row-span-1" },
+  { src: '/gallery-1.jpg', title: 'Classroom learning', span: 'col-span-1 row-span-1' },
+  { src: '/gallery-2.jpg', title: 'Fun activities', span: 'col-span-1 row-span-1 md:col-span-2 md:row-span-2' },
+  { src: '/gallery-3.jpg', title: 'Creative sessions', span: 'col-span-1 row-span-2' },
+  { src: '/gallery-4.jpg', title: 'Celebrations', span: 'col-span-1 row-span-1' },
+  { src: '/gallery-5.jpg', title: 'Happy moments', span: 'col-span-1 row-span-1 md:col-span-2' },
+  { src: '/gallery-6.jpg', title: 'Play time', span: 'col-span-1 row-span-1' },
+  { src: '/gallery-7.jpg', title: 'Little smiles', span: 'col-span-2 row-span-1' },
 ];
 
 export function Gallery() {
@@ -30,11 +31,11 @@ export function Gallery() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`${item.span} group relative rounded-[2rem] overflow-hidden cursor-pointer`}
             >
-              <div className={`absolute inset-0 ${item.color} opacity-80 group-hover:scale-110 transition-transform duration-700 ease-out`} />
-              
-              {/* Pattern overlay for fallback images */}
-              <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#fff 2px, transparent 2px)', backgroundSize: '20px 20px' }} />
-              
+              <img
+                src={item.src}
+                alt={item.title}
+                className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              />
               <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300" />
               
               <div className="absolute inset-0 p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -48,7 +49,7 @@ export function Gallery() {
         
         <div className="text-center mt-12">
            <p className="text-slate-500 font-inter text-sm max-w-xl mx-auto">
-            (Placeholder visuals. High-quality preschool images will be displayed here in production.)
+            A glimpse into classroom learning, activities, celebrations, and joyful moments.
            </p>
         </div>
       </div>

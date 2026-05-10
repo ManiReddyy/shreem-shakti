@@ -10,9 +10,11 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-yellow to-primary-pink flex items-center justify-center text-white font-baloo font-bold text-2xl">
-                S
-              </div>
+              <img
+                src="/logo.png"
+                alt="Shreem Shakthi logo"
+                className="w-12 h-12 rounded-xl object-contain bg-white p-1"
+              />
               <span className="font-baloo font-bold text-2xl text-white">
                 Shreem Shakthi
               </span>

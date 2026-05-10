@@ -38,10 +38,12 @@ export function Navbar() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo */}
         <a href="#home" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-yellow to-primary-pink flex items-center justify-center text-white font-baloo font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
-            S
-          </div>
-          <span className="font-baloo font-bold text-xl md:text-2xl text-primary-royal">
+          <img
+            src="/logo.png"
+            alt="Shreem Shakthi logo"
+            className="h-12 w-12 md:h-14 md:w-14 rounded-xl object-contain bg-white shadow-md p-1"
+          />
+          <span className="font-baloo font-bold text-xl md:text-2xl text-primary-royal leading-none">
             Shreem Shakthi
           </span>
         </a>

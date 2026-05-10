@@ -1,17 +1,71 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Button } from './ui/Button';
+import { useState } from 'react';
 
 export function Hero() {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
   const y2 = useTransform(scrollY, [0, 1000], [0, -100]);
+  const videoRef = useRef(null);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    const onPlaying = () => setVideoReady(true);
+    const onCanPlay = () => {
+      // ensure we try to play once it's primed
+      v.play().catch(() => {});
+    };
+
+    v.addEventListener('playing', onPlaying);
+    v.addEventListener('canplay', onCanPlay);
+
+    // attempt immediate play in case autoplay is allowed
+    v.play().catch(() => {});
+
+    return () => {
+      v.removeEventListener('playing', onPlaying);
+      v.removeEventListener('canplay', onCanPlay);
+    };
+  }, []);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-gradient-to-b from-blue-50 via-white to-primary-peach/30">
-      
+      {/* Prefer video sources for smooth playback; GIF remains as fallback if no video is present */}
+      {/* Video background (attempt to autoplay via ref) */}
+      <video
+        ref={videoRef}
+        id="hero-bg-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/hero-video.gif"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
+        style={{ zIndex: 0, opacity: videoReady ? 1 : 0 }}
+      >
+        <source src="/hero-video.webm" type="video/webm" />
+        <source src="/hero-video.mp4" type="video/mp4" />
+      </video>
+
+      {/* Poster overlay shown while video is loading (uses GIF as poster for immediate visual) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-center bg-cover transition-opacity duration-700"
+        style={{
+          backgroundImage: "url('/hero-video.gif')",
+          zIndex: 0,
+          opacity: videoReady ? 0 : 1,
+        }}
+      />
+
       {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 10 }}>
         <motion.div 
           animate={{ 
             y: [0, -20, 0],
@@ -49,39 +103,52 @@ export function Hero() {
         </motion.svg>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10 text-center">
+      <div className="container mx-auto px-6 md:px-12 relative text-center" style={{ zIndex: 20 }}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
           className="max-w-4xl mx-auto"
         >
-          <motion.div 
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring", stiffness: 150 }}
-            className="inline-block mb-6 px-6 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-primary-yellow/30 shadow-sm text-primary-royal font-nunito font-bold text-sm tracking-wide uppercase"
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.12, type: 'spring', stiffness: 140 }}
+            className="inline-block mb-6 px-6 py-2 rounded-full bg-white/60 backdrop-blur-sm border border-primary-yellow/30 shadow-sm text-primary-royal font-nunito font-bold text-sm tracking-wide uppercase"
+            style={{ backdropFilter: 'saturate(120%) blur(6px)' }}
           >
             Welcome to Shreem Shakthi
           </motion.div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold font-baloo text-slate-800 leading-tight mb-6">
+
+          <motion.h1
+            initial={{ opacity: 0, y: 10, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="text-5xl md:text-7xl font-bold font-baloo leading-tight mb-6 text-white"
+            style={{ textShadow: '0 10px 30px rgba(0,0,0,0.45)' }}
+          >
             A Happy Place Where <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-royal to-primary-pink">Learning Begins</span> with Smiles
-          </h1>
-          
-          <p className="text-lg md:text-xl text-slate-600 font-inter max-w-3xl mx-auto mb-10 leading-relaxed">
+            <span style={{ backgroundImage: 'linear-gradient(90deg,#4f46e5,#fb7185)', WebkitBackgroundClip: 'text', color: 'transparent' }}>Learning Begins</span> with Smiles
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-lg md:text-xl text-white/90 font-inter max-w-3xl mx-auto mb-10 leading-relaxed"
+            style={{ textShadow: '0 6px 18px rgba(0,0,0,0.35)' }}
+          >
             At Shreem Shakthi Play School & Day Care, every child is encouraged to explore, imagine, learn, and grow in a safe and joyful environment filled with care and creativity.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="w-full sm:w-auto">
+          </motion.p>
+
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button size="lg" className="w-full sm:w-auto bg-yellow-400 text-slate-900 shadow-lg">
               Book a School Visit
             </Button>
             <Button variant="secondary" size="lg" className="w-full sm:w-auto">
               Enroll Today
             </Button>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
       
