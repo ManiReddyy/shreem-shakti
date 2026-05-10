@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Inter:wght@300..800&family=Nunito:wght@300..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-yellow: #FFD93D;
+  --color-primary-blue: #6BCBFF;
+  --color-primary-pink: #FF8FAB;
+  --color-primary-royal: #2563EB;
+  --color-primary-peach: #FFF2E2;
+
+  --font-baloo: 'Baloo 2', sans-serif;
+  --font-nunito: 'Nunito', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter);
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-baloo);
+  }
+}
